@@ -542,3 +542,13 @@ Remove conflicting apex A/AAAA/ALIAS/ANAME records and any conflicting `www` CNA
 - Complete a real-device accessibility, navigation and content review.
 
 The site deliberately does not invent service availability, professional registrations or regulatory approvals. Contact email is verified as of 25 November 2026. The Contact page now uses FormSubmit to forward general enquiries to `support@supportivetherapy.network` (the verified STN support alias, which forwards to `STN.ltd.management@gmail.com`); the first real submission must be used to activate and verify the recipient address. Do not use the form for health information, crisis details or identity documents. `PRIVACY-NOTICE-DRAFT.md` documents the current form flow but remains subject to privacy-officer/legal review and is not a completed Privacy Act 2020 or Health Information Privacy Code assessment.
+
+
+## Crisis banner source check — 1 December 2026
+
+The site banner distinguishes the 24/7 1737 service from Lifeline's reduced operating hours. The 7am–midnight, seven-days-per-week wording for Lifeline, Tautoko and text support is based on Lifeline Aotearoa's official operating-hours notice (6 November 2025); its 9 October 2026 update confirms overnight hours remain reduced and Lifeline operates 7am–midnight. Recheck the provider's current hours during each release review.
+
+- [Lifeline operating-hours notice](https://www.lifeline.org.nz/about-us/news/lifeline-aotearoa-reduces-operating-hours-due-to-funding-constraints)
+- [Lifeline October 2026 service-capacity update](https://www.lifeline.org.nz/about-us/news/lifeline-delivers-7-50-in-social-value-for-every-1-invested-on-almost-no-government-funding)
+- [Lifeline Suicide Crisis Helpline](https://www.lifeline.org.nz/services/suicide-crisis-helpline)
+- [Ministry of Health — immediate help and crisis support](https://www.health.govt.nz/strategies-initiatives/programmes-and-initiatives/mental-health-addiction-and-suicide-prevention/suicide-prevention)
