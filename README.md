@@ -505,11 +505,13 @@ Public-facing STN website source.
 
 ## Deployment status
 
-**Latest GitHub Pages deployment: successful.** Build validation, allow-listed site assembly, artifact upload and Pages deployment all passed on 28 November 2026.
+**Latest GitHub Pages deployment: successful.** Build validation, allow-listed site assembly, artifact upload and Pages deployment all passed on 1 December 2026.
 
 - Public domain intended: https://supportivetherapy.network
-- Latest deployment run: https://github.com/drpsych26/STN-Website/actions/runs/46129177600
-- Deployed commit: `e52843b45dd0dd5147bb2abbf114adeb25eedacd`
+- Latest deployment run: https://github.com/drpsych26/STN-Website/actions/runs/46556836261
+- Deployed commit: `e23bf4b8f9b62e2c2beabd1af28e799bc4e72b9e`
+
+This confirms the GitHub Actions/Pages build and deployment only. Public DNS resolution, TLS certificate validity, HTTPS enforcement, apex/www redirects and external page availability remain independently unverified; see [website issue #24](https://github.com/drpsych26/STN-Website/issues/24).
 
 ## Intended custom domain
 
