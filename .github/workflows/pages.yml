@@ -39,6 +39,9 @@ jobs:
             grep -q "value=\"$page\" selected" "$page"
             grep -q 'name="description"' "$page"
             grep -q 'href="tel:1737"' "$page"
+            # Lifeline and 0508 TAUTOKO operate 7am to midnight (Lifeline notice, 6 Nov 2025); never imply 24/7.
+            grep -q 'TAUTOKO), available 7am to midnight' "$page"
+            if grep -q 'TAUTOKO), available 7 days a week' "$page"; then echo "Suicide Crisis Helpline hours missing in $page" >&2; exit 1; fi
             grep -q 'assets/css/site.css' "$page"
             grep -q 'rel="canonical"' "$page"
             grep -q 'property="og:url"' "$page"
@@ -53,6 +56,7 @@ jobs:
           grep -q 'partnership@supportivetherapy.network' partnerships.html
           grep -q 'partnerships.html' 404.html
           grep -q 'noindex' 404.html
+          grep -q 'Suicide Crisis Helpline 0508 828 865</a>. Outside those hours' 404.html
       - name: Assemble allow-listed public site
         run: |
           set -euo pipefail
