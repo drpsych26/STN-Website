@@ -52,7 +52,14 @@ jobs:
           grep -q 'mailto:support@supportivetherapy.network' legal.html
           grep -q 'id="privacy"' legal.html
           grep -q 'STN is now live for enquiries' services.html
-          if grep -qi 'not yet accepting referrals\|services are in development' services.html; then echo 'Obsolete public referral-status wording remains' >&2; exit 1; fi
+          # Public service-status copy must be consistent across the site; clinical app readiness is tracked separately.
+          for page in index.html about.html approach.html services.html assessments.html safety.html legal.html contact.html support.html partnerships.html; do
+            if grep -qi 'not yet accepting referrals\|services are in development\|not offered to clients' "$page"; then
+              echo "Obsolete public client-status wording remains in $page" >&2
+              exit 1
+            fi
+            grep -q 'STN is live for service enquiries and referral discussions' "$page" || grep -q 'STN is live for enquiries' "$page"
+          done
           grep -q 'not a registered charity' support.html
           grep -q 'partnership@supportivetherapy.network' partnerships.html
           grep -q 'partnerships.html' 404.html
