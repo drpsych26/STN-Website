@@ -83,10 +83,14 @@ jobs:
               html = Path(page).read_text(encoding="utf-8")
               selectors = re.findall(r'<select id="page-navigation"[^>]*>(.*?)</select>', html, re.S)
               assert len(selectors) == 1, f"{page}: expected exactly one Explore STN selector"
-              actual = re.findall(r'<option value="([^"]+)"(?: selected)?>(.*?)</option>', selectors[0])
+              actual = [(path.lstrip("/"), label) for path, label in
+                        re.findall(r'<option value="([^"]+)"[^>]*>(.*?)</option>', selectors[0])
+                        if path]
               assert actual == expected, f"{page}: navigation destinations/order/labels differ"
-              selected = re.findall(r'<option value="([^"]+)" selected>', selectors[0])
-              if page != "404.html":
+              selected = re.findall(r'<option value="([^"]+)"[^>]*selected[^>]*>', selectors[0])
+              if page == "404.html":
+                  assert selected == [""], "404.html: placeholder should remain selected"
+              else:
                   assert selected == [page], f"{page}: current page is not selected"
           PY
       - name: Assemble allow-listed public site
