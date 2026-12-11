@@ -51,7 +51,8 @@ jobs:
           grep -q 'name="privacy_acknowledgement"' contact.html
           grep -q 'mailto:support@supportivetherapy.network' legal.html
           grep -q 'id="privacy"' legal.html
-          grep -q 'not yet accepting referrals' services.html
+          grep -q 'STN is now live for enquiries' services.html
+          if grep -qi 'not yet accepting referrals\|services are in development' services.html; then echo 'Obsolete public referral-status wording remains' >&2; exit 1; fi
           grep -q 'not a registered charity' support.html
           grep -q 'partnership@supportivetherapy.network' partnerships.html
           grep -q 'partnerships.html' 404.html
