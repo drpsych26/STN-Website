@@ -87,7 +87,7 @@ jobs:
                         re.findall(r'<option value="([^"]+)"[^>]*>(.*?)</option>', selectors[0])
                         if path]
               assert actual == expected, f"{page}: navigation destinations/order/labels differ"
-              selected = re.findall(r'<option value="([^"]+)"[^>]*selected[^>]*>', selectors[0])
+              selected = re.findall(r'<option value="([^"]*)"[^>]*selected[^>]*>', selectors[0])
               if page == "404.html":
                   assert selected == [""], "404.html: placeholder should remain selected"
               else:
