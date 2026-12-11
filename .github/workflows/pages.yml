@@ -57,6 +57,38 @@ jobs:
           grep -q 'partnerships.html' 404.html
           grep -q 'noindex' 404.html
           grep -q 'Suicide Crisis Helpline 0508 828 865</a>. Outside those hours' 404.html
+
+          # Guard the approved full About Us corporate introduction against accidental shortening.
+          about_sections=$(grep -Ec '<h2>[[:space:]]*[0-9]+\\.' about.html)
+          test "$about_sections" -eq 11
+          grep -q '<h2>1. Introducing Supportive Therapy Network Limited</h2>' about.html
+          grep -q '<h2>11. The Future We Are Working Towards</h2>' about.html
+
+          # Every public page must expose the same ten-destination Explore STN selector.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          pages = ["index.html", "about.html", "approach.html", "services.html",
+                   "assessments.html", "safety.html", "legal.html", "contact.html",
+                   "support.html", "partnerships.html", "404.html"]
+          expected = [
+              ("index.html", "Home"), ("about.html", "About Us"),
+              ("approach.html", "Our Approach"), ("services.html", "Services"),
+              ("assessments.html", "Assessments"), ("safety.html", "Safety"),
+              ("legal.html", "Governance"), ("contact.html", "Contact"),
+              ("support.html", "Support STN"), ("partnerships.html", "Partnerships"),
+          ]
+          for page in pages:
+              html = Path(page).read_text(encoding="utf-8")
+              selectors = re.findall(r'<select id="page-navigation"[^>]*>(.*?)</select>', html, re.S)
+              assert len(selectors) == 1, f"{page}: expected exactly one Explore STN selector"
+              actual = re.findall(r'<option value="([^"]+)"(?: selected)?>(.*?)</option>', selectors[0])
+              assert actual == expected, f"{page}: navigation destinations/order/labels differ"
+              selected = re.findall(r'<option value="([^"]+)" selected>', selectors[0])
+              if page != "404.html":
+                  assert selected == [page], f"{page}: current page is not selected"
+          PY
       - name: Assemble allow-listed public site
         run: |
           set -euo pipefail
