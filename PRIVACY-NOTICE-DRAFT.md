@@ -8,7 +8,7 @@ Supportive Therapy Network Limited (STN), Auckland, New Zealand, receives enquir
 
 ## Information collected
 
-The form asks for a person's full name, email address, enquiry category, subject and message. Phone number and address are optional. Visitors should provide only information reasonably necessary to explain a general enquiry.
+The form asks for a person's full name, email address, enquiry category, subject and message. Phone number is optional. A postal or residential address is not requested. Visitors should provide only information reasonably necessary to explain a general enquiry.
 
 ## Why STN collects it
 
