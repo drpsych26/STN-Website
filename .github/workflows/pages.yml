@@ -31,7 +31,7 @@ jobs:
           test -s sitemap.xml
           test -s 404.html
           grep -q '<title>Supportive Therapy Network' index.html
-          for page in index.html about.html approach.html services.html assessments.html safety.html legal.html contact.html support.html partnerships.html; do
+          for page in index.html about.html approach.html services.html assessments.html safety.html legal.html terms.html privacy.html contact.html support.html partnerships.html; do
             test -s "$page"
             grep -q 'name="viewport"' "$page"
             grep -q 'id="page-navigation"' "$page"
@@ -52,14 +52,17 @@ jobs:
           grep -q 'mailto:support@supportivetherapy.network' legal.html
           grep -q 'id="privacy"' legal.html
           grep -q 'STN is now live for enquiries' services.html
-          # Public service-status copy must be consistent across the site; clinical app readiness is tracked separately.
-          for page in index.html about.html approach.html services.html assessments.html safety.html legal.html contact.html support.html partnerships.html; do
-            if grep -qi 'not yet accepting referrals\|services are in development\|not offered to clients' "$page"; then
+          # Public service-status copy must be consistent; policy pages state their legal purpose separately.
+          for page in index.html about.html approach.html services.html assessments.html safety.html contact.html support.html partnerships.html; do
+            if grep -qi 'not yet accepting referrals\\|services are in development\\|not offered to clients' "$page"; then
               echo "Obsolete public client-status wording remains in $page" >&2
               exit 1
             fi
             grep -q 'STN is live for service enquiries and referral discussions' "$page" || grep -q 'STN is live for enquiries' "$page"
           done
+          grep -q 'general information and business enquiries only' legal.html
+          grep -q 'Draft for review' terms.html
+          grep -q 'Operational draft' privacy.html
           grep -q 'not a registered charity' support.html
           grep -q 'partnership@supportivetherapy.network' partnerships.html
           grep -q 'partnerships.html' 404.html
@@ -78,13 +81,14 @@ jobs:
           import re
 
           pages = ["index.html", "about.html", "approach.html", "services.html",
-                   "assessments.html", "safety.html", "legal.html", "contact.html",
+                   "assessments.html", "safety.html", "legal.html", "terms.html", "privacy.html", "contact.html",
                    "support.html", "partnerships.html", "404.html"]
           expected = [
               ("index.html", "Home"), ("about.html", "About Us"),
               ("approach.html", "Our Approach"), ("services.html", "Services"),
               ("assessments.html", "Assessments"), ("safety.html", "Safety"),
-              ("legal.html", "Governance"), ("contact.html", "Contact"),
+              ("legal.html", "Governance"), ("terms.html", "Terms of Use"),
+              ("privacy.html", "Privacy"), ("contact.html", "Contact"),
               ("support.html", "Support STN"), ("partnerships.html", "Partnerships"),
           ]
           for page in pages:
@@ -108,7 +112,7 @@ jobs:
           set -euo pipefail
           rm -rf _site
           mkdir -p _site
-          for page in index.html about.html approach.html services.html assessments.html safety.html legal.html contact.html support.html partnerships.html 404.html; do
+          for page in index.html about.html approach.html services.html assessments.html safety.html legal.html terms.html privacy.html contact.html support.html partnerships.html 404.html; do
             cp "$page" _site/
           done
           cp -R assets _site/assets
