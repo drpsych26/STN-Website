@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
     "index.html", "about.html", "approach.html", "services.html",
-    "assessments.html", "safety.html", "legal.html", "contact.html",
+    "assessments.html", "safety.html", "legal.html", "terms.html", "privacy.html", "contact.html",
     "support.html", "partnerships.html", "404.html",
 )
 
