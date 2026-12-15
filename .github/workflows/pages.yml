@@ -101,6 +101,8 @@ jobs:
               else:
                   assert selected == [page], f"{page}: current page is not selected"
           PY
+      - name: Validate links, accessibility basics and contact-form safeguards
+        run: python3 tools/validate_site.py
       - name: Assemble allow-listed public site
         run: |
           set -euo pipefail
