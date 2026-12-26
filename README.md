@@ -512,7 +512,7 @@ Public-facing STN website source.
 - Deployed commit: `a53157f5099df7c0978f5a8ea3ee8826716496a5`
 - Repository inspection date: 26 December 2026
 
-This verifies the GitHub Actions/Pages deployment only. It does **not** verify public DNS, TLS certificate validity, HTTPS enforcement, apex/www redirects, external page availability or contact-form delivery. An external fetch of both apex and `www` hosts was unavailable to the inspection tool on 26 December; that result is inconclusive and must not be described as proof of an outage. Keep these external checks open until timestamped DNS, certificate and redirect evidence is recorded. The previous website issue #24 was closed on 7 December; its issue body does not contain the requested acceptance evidence.
+This verifies the GitHub Actions/Pages deployment only. It does **not** verify public DNS, TLS certificate validity, HTTPS enforcement, apex/www redirects, external page availability or contact-form delivery. An external fetch of both apex and `www` hosts was unavailable to the inspection tool on 26 December; that result is inconclusive and must not be described as proof of an outage. Keep these external checks open until timestamped DNS, certificate and redirect evidence is recorded. Website issue #24 was reopened on 26 December because the requested acceptance evidence is still not recorded.
 
 ## Intended custom domain
 
