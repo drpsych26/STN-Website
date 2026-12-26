@@ -507,9 +507,11 @@ Public-facing STN website source.
 
 **Latest content-bearing GitHub Pages deployment:** Run 108 completed successfully on 15 December 2026 for commit `a53157f5099df7c0978f5a8ea3ee8826716496a5`. This deployed the Terms and Privacy pages. Later changes were documentation/CI-only and did not change the public HTML content.
 
-**Latest main-branch Pages deployment:** Run 117 completed successfully on 26 December 2026 for commit `b39a5c8ed347ed78a12ded4035370f2ea6bdf54a`. Both build and deploy jobs succeeded: [run 117](https://github.com/drpsych26/STN-Website/actions/runs/51900906797).
+**Latest main-branch Pages deployment:** Run 118 completed successfully on 26 December 2026 for commit `7852418abc90368517fa0075e171cd919e413a19`. Both build and deploy jobs succeeded: [run 118](https://github.com/drpsych26/STN-Website/actions/runs/51901106175).
 
-**Full Pages workflow history checked:** 117 workflow executions: 76 successful, 14 failed and 27 cancelled. These totals include pull-request validation runs. For main-branch push deployments, 75 runs were recorded: 49 successful, 6 failed and 20 cancelled. All six failed main-branch runs had their deploy job skipped; later successful runs superseded them. Cancellations reflect superseded/concurrent runs and are not failed published deployments.
+**Full Pages workflow history checked:** 119 workflow executions: 78 successful, 14 failed and 27 cancelled. These totals include pull-request validation runs. For main-branch push deployments, 76 runs were recorded: 50 successful, 6 failed and 20 cancelled. All six failed main-branch runs had their deploy job skipped; later successful runs superseded them. Cancellations reflect superseded/concurrent runs and are not failed published deployments.
+
+The Pages workflow now skips main-branch pushes that change only Markdown, documentation or workflow files; pull-request validation and manual dispatch remain available. This avoids redeploying unchanged public HTML for documentation-only commits. See [PR #41](https://github.com/drpsych26/STN-Website/pull/41).
 
 - Public domain: https://supportivetherapy.network
 - Latest content-bearing deployment: [run 108](https://github.com/drpsych26/STN-Website/actions/runs/49650695888)
@@ -522,7 +524,7 @@ Public-facing STN website source.
 
 ## Intended custom domain
 
-GitHub Pages deployment run 117 completed successfully on 26 December 2026 for main commit `b39a5c8ed347ed78a12ded4035370f2ea6bdf54a`. Live checks in run 51900157970 independently confirmed the public DNS and HTTPS endpoint.
+GitHub Pages deployment run 118 completed successfully on 26 December 2026 for main commit `7852418abc90368517fa0075e171cd919e413a19`. Live checks in run 51900157970 independently confirmed the public DNS and HTTPS endpoint.
 
 This repository deploys through a custom GitHub Actions workflow. GitHub's documentation states that a `CNAME` file is ignored for this publishing method; the custom domain must be configured in GitHub Pages settings. Verify that the setting still shows `supportivetherapy.network`:
 
