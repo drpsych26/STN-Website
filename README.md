@@ -505,18 +505,24 @@ Public-facing STN website source.
 
 ## Deployment status
 
-**Latest content-bearing GitHub Pages deployment inspected:** Run 108 completed successfully on 15 December 2026 for commit `a53157f5099df7c0978f5a8ea3ee8826716496a5`. It validated and deployed the website, including the Terms and Privacy pages. Subsequent 26 December commits changed README documentation only; the Pages workflow also completed successfully for those documentation-only commits. Check the [Actions history](https://github.com/drpsych26/STN-Website/actions/workflows/pages.yml) for the newest run.
+**Latest content-bearing GitHub Pages deployment:** Run 108 completed successfully on 15 December 2026 for commit `a53157f5099df7c0978f5a8ea3ee8826716496a5`. This deployed the Terms and Privacy pages. Later changes were documentation/CI-only and did not change the public HTML content.
 
-- Public domain intended: https://supportivetherapy.network
-- Last content-bearing deployment run: https://github.com/drpsych26/STN-Website/actions/runs/49650695888
-- Content-bearing deployed commit: `a53157f5099df7c0978f5a8ea3ee8826716496a5`
+**Latest main-branch Pages deployment:** Run 117 completed successfully on 26 December 2026 for commit `b39a5c8ed347ed78a12ded4035370f2ea6bdf54a`. Both build and deploy jobs succeeded: [run 117](https://github.com/drpsych26/STN-Website/actions/runs/51900906797).
+
+**Full Pages workflow history checked:** 117 workflow executions: 76 successful, 14 failed and 27 cancelled. These totals include pull-request validation runs. For main-branch push deployments, 75 runs were recorded: 49 successful, 6 failed and 20 cancelled. All six failed main-branch runs had their deploy job skipped; later successful runs superseded them. Cancellations reflect superseded/concurrent runs and are not failed published deployments.
+
+- Public domain: https://supportivetherapy.network
+- Latest content-bearing deployment: [run 108](https://github.com/drpsych26/STN-Website/actions/runs/49650695888)
+- Latest main-branch deployment: [run 117](https://github.com/drpsych26/STN-Website/actions/runs/51900906797)
 - Repository inspection date: 26 December 2026
 
-This verifies the GitHub Actions/Pages deployment only. It does **not** verify public DNS, TLS certificate validity, HTTPS enforcement, apex/www redirects, external page availability or contact-form delivery. Live external verification was completed from GitHub Actions on 26 December 2026. See the `STN public domain and email DNS health` run [51900157970](https://github.com/drpsych26/STN-Website/actions/runs/51900157970). Apex/www DNS, the Let's Encrypt certificate, HTTP-to-HTTPS canonical redirects, ImprovMX MX/SPF and DMARC records all passed. Six controlled inbound alias tests (info, help, support, accounts, partnership and privacy) were received in the STN management Gmail inbox. Website issue #24 remains open only for the untested FormSubmit contact-form delivery, outbound-domain sending/authentication and ImprovMX dashboard/DKIM review.
+**Live public DNS, TLS, redirects and inbound mail checks:** GitHub Actions domain-health run [51900157970](https://github.com/drpsych26/STN-Website/actions/runs/51900157970) passed. It confirmed all four GitHub Pages apex A records, the `www` CNAME to `drpsych26.github.io`, a valid Let's Encrypt certificate for both hostnames (observed expiry 22 February 2027), and both HTTP hosts redirecting to the HTTPS apex with HTTP 200. It also confirmed ImprovMX MX priorities 10/20, SPF including `spf.improvmx.com`, and DMARC `p=quarantine`. Six controlled inbound messages to the info, help, support, accounts, partnership and privacy aliases were received in the STN management Gmail inbox.
+
+**Still unverified:** FormSubmit contact-form delivery, outbound sending/authentication from the STN domain, ImprovMX dashboard/DKIM configuration and device-level smoke testing. The public Terms of Use remains labelled "Draft for review"; the Privacy Notice remains "Operational draft". The exact lawyer-approved versions, named privacy officer and full processor/overseas-processing details are not evidenced in the repository. Do not treat these pages as final legal approval without the approved text and owner confirmation. Website issue #24 remains open for the outstanding operational checks.
 
 ## Intended custom domain
 
-GitHub Pages deployment run 112 completed successfully on 26 December 2026 for main commit `ebfe7cf999c0e0f9fb0c084f3433650aff9a2248`. Live checks in run 51900157970 independently confirmed the public DNS and HTTPS endpoint.
+GitHub Pages deployment run 117 completed successfully on 26 December 2026 for main commit `b39a5c8ed347ed78a12ded4035370f2ea6bdf54a`. Live checks in run 51900157970 independently confirmed the public DNS and HTTPS endpoint.
 
 This repository deploys through a custom GitHub Actions workflow. GitHub's documentation states that a `CNAME` file is ignored for this publishing method; the custom domain must be configured in GitHub Pages settings. Verify that the setting still shows `supportivetherapy.network`:
 
