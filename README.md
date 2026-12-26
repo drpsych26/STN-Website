@@ -512,11 +512,11 @@ Public-facing STN website source.
 - Content-bearing deployed commit: `a53157f5099df7c0978f5a8ea3ee8826716496a5`
 - Repository inspection date: 26 December 2026
 
-This verifies the GitHub Actions/Pages deployment only. It does **not** verify public DNS, TLS certificate validity, HTTPS enforcement, apex/www redirects, external page availability or contact-form delivery. An external fetch of both apex and `www` hosts was unavailable to the inspection tool on 26 December; that result is inconclusive and must not be described as proof of an outage. Keep these external checks open until timestamped DNS, certificate and redirect evidence is recorded. Website issue #24 was reopened on 26 December because the requested acceptance evidence is still not recorded.
+This verifies the GitHub Actions/Pages deployment only. It does **not** verify public DNS, TLS certificate validity, HTTPS enforcement, apex/www redirects, external page availability or contact-form delivery. Live external verification was completed from GitHub Actions on 26 December 2026. See the `STN public domain and email DNS health` run [51900157970](https://github.com/drpsych26/STN-Website/actions/runs/51900157970). Apex/www DNS, the Let's Encrypt certificate, HTTP-to-HTTPS canonical redirects, ImprovMX MX/SPF and DMARC records all passed. Six controlled inbound alias tests (info, help, support, accounts, partnership and privacy) were received in the STN management Gmail inbox. Website issue #24 remains open only for the untested FormSubmit contact-form delivery, outbound-domain sending/authentication and ImprovMX dashboard/DKIM review.
 
 ## Intended custom domain
 
-GitHub Pages deployment run 64 completed successfully on 28 November 2026 and returned `https://supportivetherapy.network/` as the deployment environment URL. This confirms the Pages deployment target, but it is not a substitute for an independent public DNS, TLS certificate, HTTP-to-HTTPS redirect and live-page check. Those external checks remain open because the live domain could not be independently fetched during this review.
+GitHub Pages deployment run 112 completed successfully on 26 December 2026 for main commit `ebfe7cf999c0e0f9fb0c084f3433650aff9a2248`. Live checks in run 51900157970 independently confirmed the public DNS and HTTPS endpoint.
 
 This repository deploys through a custom GitHub Actions workflow. GitHub's documentation states that a `CNAME` file is ignored for this publishing method; the custom domain must be configured in GitHub Pages settings. Verify that the setting still shows `supportivetherapy.network`:
 
@@ -524,7 +524,7 @@ This repository deploys through a custom GitHub Actions workflow. GitHub's docum
 2. Under **Custom domain**, confirm `supportivetherapy.network` is present.
 3. Confirm GitHub reports DNS checks passed, a valid HTTPS certificate is issued, and **Enforce HTTPS** is enabled.
 
-Then verify DNS at the domain registrar/provider:
+Live DNS was checked on 26 December 2026. The apex returned all four A records below; `www` returned the CNAME `drpsych26.github.io`. No apex AAAA or CAA records were returned. The HTTPS certificate was issued by Let's Encrypt, covered both hostnames, and was valid from 24 November 2026 through 22 February 2027. Both HTTP hosts redirected to `https://supportivetherapy.network/` and returned HTTP 200 after redirects. The record table below is the expected configuration, not a request to change the already verified records. Then verify DNS at the domain registrar/provider if records change:
 
 | Type | Host/name | Value |
 |---|---|---|
@@ -538,13 +538,13 @@ Remove conflicting apex A/AAAA/ALIAS/ANAME records and any conflicting `www` CNA
 
 ## Required before operational launch
 
-- Confirm the public phone number and service address. The six active published addresses (info@, help@, partnership@, support@, accounts@ and privacy@ at supportivetherapy.network) are configured for forwarding to STN.ltd.management@gmail.com through ImprovMX. Keep these forwarding routes in place as the permanent destination for domain email. Confirm forwarding after any DNS or routing change.
+- Confirm the public phone number and service address. The six active published addresses (info@, help@, partnership@, support@, accounts@ and privacy@ at supportivetherapy.network) are configured for forwarding to STN.ltd.management@gmail.com through ImprovMX. Keep these forwarding routes in place as the permanent destination for domain email. Six inbound delivery tests on 26 December 2026 confirmed these aliases reach the STN management Gmail inbox. Confirm forwarding again after any DNS or routing change.
 - Formally designate and publish the STN privacy officer; approve the complete website privacy notice and confirm retention, mailbox access controls, processor terms and incident handling.
 - Confirm which services are currently accepting referrals and the regions covered.
 - Confirm approved logo/brand assets and all public claims about clinical validation, registrations, accreditations or service availability.
 - Complete a real-device accessibility, navigation and content review.
 
-The site deliberately does not invent service availability, professional registrations or regulatory approvals. Contact email is verified as of 25 November 2026. The Contact page now uses FormSubmit to forward general enquiries to `support@supportivetherapy.network` (the verified STN support alias, which forwards to `STN.ltd.management@gmail.com`); the first real submission must be used to activate and verify the recipient address. Do not use the form for health information, crisis details or identity documents. `PRIVACY-NOTICE-DRAFT.md` documents the current form flow but remains subject to privacy-officer/legal review and is not a completed Privacy Act 2020 or Health Information Privacy Code assessment.
+The site deliberately does not invent service availability, professional registrations or regulatory approvals. Six inbound alias routes were delivery-tested on 26 December 2026. The Contact page now uses FormSubmit to forward general enquiries to `support@supportivetherapy.network` (the verified STN support alias, which forwards to `STN.ltd.management@gmail.com`); FormSubmit's actual delivery/recipient activation remains unverified; complete a controlled general-enquiry submission and confirm receipt before relying on the website form. Do not use the form for health information, crisis details or identity documents. `PRIVACY-NOTICE-DRAFT.md` documents the current form flow but remains subject to privacy-officer/legal review and is not a completed Privacy Act 2020 or Health Information Privacy Code assessment.
 
 
 ## Crisis banner source check — 1 December 2026
