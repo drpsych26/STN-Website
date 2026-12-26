@@ -505,11 +505,11 @@ Public-facing STN website source.
 
 ## Deployment status
 
-**Latest inspected GitHub Pages deployment: successful.** Run 108 completed on 15 December 2026 for commit `a53157f5099df7c0978f5a8ea3ee8826716496a5`. The workflow validated and deployed the website, including the Terms and Privacy pages.
+**Latest content-bearing GitHub Pages deployment inspected:** Run 108 completed successfully on 15 December 2026 for commit `a53157f5099df7c0978f5a8ea3ee8826716496a5`. It validated and deployed the website, including the Terms and Privacy pages. Subsequent 26 December commits changed README documentation only; the Pages workflow also completed successfully for those documentation-only commits. Check the [Actions history](https://github.com/drpsych26/STN-Website/actions/workflows/pages.yml) for the newest run.
 
 - Public domain intended: https://supportivetherapy.network
-- Latest inspected deployment run: https://github.com/drpsych26/STN-Website/actions/runs/49650695888
-- Deployed commit: `a53157f5099df7c0978f5a8ea3ee8826716496a5`
+- Last content-bearing deployment run: https://github.com/drpsych26/STN-Website/actions/runs/49650695888
+- Content-bearing deployed commit: `a53157f5099df7c0978f5a8ea3ee8826716496a5`
 - Repository inspection date: 26 December 2026
 
 This verifies the GitHub Actions/Pages deployment only. It does **not** verify public DNS, TLS certificate validity, HTTPS enforcement, apex/www redirects, external page availability or contact-form delivery. An external fetch of both apex and `www` hosts was unavailable to the inspection tool on 26 December; that result is inconclusive and must not be described as proof of an outage. Keep these external checks open until timestamped DNS, certificate and redirect evidence is recorded. Website issue #24 was reopened on 26 December because the requested acceptance evidence is still not recorded.
