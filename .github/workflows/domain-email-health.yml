@@ -33,11 +33,11 @@ jobs:
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
           echo "### Independent public recursive resolvers" >> "$GITHUB_STEP_SUMMARY"
-          expected_a_sorted="$(printf '%s\\n' $EXPECTED_A | sort)"
+          expected_a_sorted="$EXPECTED_A_LINES"
           for resolver in 1.1.1.1 8.8.8.8 9.9.9.9; do
             echo "#### Resolver $resolver" >> "$GITHUB_STEP_SUMMARY"
             resolver_a="$(dig +time=2 +tries=1 +short @"$resolver" A "$DOMAIN" | sort -u)"
-            resolver_www="$(dig +time=2 +tries=1 +short @"$resolver" CNAME "$WWW" | tr '[:upper:]' '[:lower:]' | sed 's/\\.$//')"
+            resolver_www="$(dig +time=2 +tries=1 +short @"$resolver" CNAME "$WWW" | tr '[:upper:]' '[:lower:]' | sed 's/\.$//')"
             resolver_mx="$(dig +time=2 +tries=1 +short @"$resolver" MX "$DOMAIN" | sort)"
             resolver_txt="$(dig +time=2 +tries=1 +short @"$resolver" TXT "$DOMAIN")"
             resolver_dmarc="$(dig +time=2 +tries=1 +short @"$resolver" TXT "_dmarc.$DOMAIN")"
