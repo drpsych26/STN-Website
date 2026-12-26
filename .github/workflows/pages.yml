@@ -3,6 +3,11 @@ name: Deploy STN website to GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - '*.md'
+      - 'docs/**'
+      - '.github/workflows/**'
   pull_request:
   workflow_dispatch:
 
