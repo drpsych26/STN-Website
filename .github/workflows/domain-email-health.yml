@@ -23,6 +23,7 @@ jobs:
           DOMAIN="supportivetherapy.network"
           WWW="www.supportivetherapy.network"
           EXPECTED_A="185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153"
+          EXPECTED_A_LINES="$(tr ' ' '\n' <<< "$EXPECTED_A")"
           fail=0
           note() { echo "::notice::$*"; }
           error() { echo "::error::$*"; fail=1; }
@@ -39,7 +40,7 @@ jobs:
           done
           while IFS= read -r ip; do
             [ -z "$ip" ] && continue
-            if ! grep -Fxq "$ip" <<< "$EXPECTED_A"; then error "Unexpected apex A record: $ip"; fi
+            if ! grep -Fxq "$ip" <<< "$EXPECTED_A_LINES"; then error "Unexpected apex A record: $ip"; fi
           done <<< "$apex_a"
 
           echo "" >> "$GITHUB_STEP_SUMMARY"
