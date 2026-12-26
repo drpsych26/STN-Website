@@ -32,6 +32,38 @@ jobs:
           echo "Checked at: $(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
+          echo "### Independent public recursive resolvers" >> "$GITHUB_STEP_SUMMARY"
+          expected_a_sorted="$EXPECTED_A_LINES"
+          for resolver in 1.1.1.1 8.8.8.8 9.9.9.9; do
+            echo "#### Resolver $resolver" >> "$GITHUB_STEP_SUMMARY"
+            resolver_a="$(dig +time=2 +tries=1 +short @"$resolver" A "$DOMAIN" | sort -u)"
+            resolver_www="$(dig +time=2 +tries=1 +short @"$resolver" CNAME "$WWW" | tr '[:upper:]' '[:lower:]' | sed 's/\.$//')"
+            resolver_mx="$(dig +time=2 +tries=1 +short @"$resolver" MX "$DOMAIN" | sort)"
+            resolver_txt="$(dig +time=2 +tries=1 +short @"$resolver" TXT "$DOMAIN")"
+            resolver_dmarc="$(dig +time=2 +tries=1 +short @"$resolver" TXT "_dmarc.$DOMAIN")"
+            resolver_aaaa="$(dig +time=2 +tries=1 +short @"$resolver" AAAA "$DOMAIN" | sort -u)"
+            resolver_caa="$(dig +time=2 +tries=1 +short @"$resolver" CAA "$DOMAIN")"
+            echo "A: ${resolver_a:-MISSING}" >> "$GITHUB_STEP_SUMMARY"
+            echo "WWW CNAME: ${resolver_www:-MISSING}" >> "$GITHUB_STEP_SUMMARY"
+            echo "MX: ${resolver_mx:-MISSING}" >> "$GITHUB_STEP_SUMMARY"
+            echo "SPF TXT: ${resolver_txt:-MISSING}" >> "$GITHUB_STEP_SUMMARY"
+            echo "DMARC: ${resolver_dmarc:-MISSING}" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$resolver_a" != "$expected_a_sorted" ]; then error "Resolver $resolver returns unexpected apex A records"; fi
+            if [ "$resolver_www" != "drpsych26.github.io" ]; then error "Resolver $resolver returns unexpected www CNAME"; fi
+            if ! grep -Fq '10 mx1.improvmx.com.' <<< "$resolver_mx"; then error "Resolver $resolver missing ImprovMX priority-10 MX"; fi
+            if ! grep -Fq '20 mx2.improvmx.com.' <<< "$resolver_mx"; then error "Resolver $resolver missing ImprovMX priority-20 MX"; fi
+            if ! grep -Fq 'v=spf1' <<< "$resolver_txt" || ! grep -Fq 'spf.improvmx.com' <<< "$resolver_txt"; then error "Resolver $resolver missing ImprovMX SPF"; fi
+            if ! grep -Fq 'v=DMARC1' <<< "$resolver_dmarc"; then error "Resolver $resolver missing DMARC"; fi
+            while IFS= read -r ip; do
+              [ -z "$ip" ] && continue
+              case "$ip" in
+                2606:50c0:8000::153|2606:50c0:8001::153|2606:50c0:8002::153|2606:50c0:8003::153) ;;
+                *) error "Resolver $resolver returns unexpected apex AAAA record: $ip" ;;
+              esac
+            done <<< "$resolver_aaaa"
+            if [ -n "$resolver_caa" ] && ! grep -qi 'letsencrypt.org' <<< "$resolver_caa"; then error "Resolver $resolver CAA does not permit letsencrypt.org"; fi
+          done
+
           echo "### Apex A records" >> "$GITHUB_STEP_SUMMARY"
           apex_a="$(dig +short A "$DOMAIN" | sort -u)"
           printf '%s\n' "$apex_a" | tee -a "$GITHUB_STEP_SUMMARY"
